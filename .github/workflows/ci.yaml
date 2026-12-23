@@ -6,8 +6,40 @@ on:
     branches: [main]
 
 jobs: 
-  Build:
+  greeting:
     runs-on: ubuntu-latest 
     steps:
       - name: Greeting
         run: echo "Hello from docker!"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        # with:
+        #   bun-version: "1"
+
+      - name: Install api dependencies
+        working-directory: api
+        run: bun install --frozen-lockfile
+
+      - name: Check api (generate Prisma client + type-check)
+        working-directory: api
+        env:
+          DATABASE_URL: postgresql://placeholder@localhost/placeholder
+        run: bun run build
+
+      - name: Install web dependencies
+        working-directory: web
+        run: bun install --frozen-lockfile
+
+      - name: Build web
+        working-directory: web
+        run: bun --bun run build
+      
+      - name: Build complete
+        run: echo "Your apps have been built successfully"
