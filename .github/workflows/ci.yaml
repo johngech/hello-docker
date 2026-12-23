@@ -1,0 +1,13 @@
+name: Hello Docker
+on:
+  push: 
+    branches: [main, dev]
+  pull_request: 
+    branches: [main]
+
+jobs: 
+  Build:
+    runs-on: ubuntu-latest 
+    steps:
+      - name: Greeting
+        run: echo "Hello from docker!"
